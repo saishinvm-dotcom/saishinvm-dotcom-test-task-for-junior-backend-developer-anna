@@ -1,36 +1,44 @@
-TASK SERVICE
+# TASK SERVICE
 
 Сервис для управления задачами с поддержкой периодичности (recurrence) и CRUD-операциями.
 
+---
 
-АРХИТЕКТУРА
+# 🧭 АРХИТЕКТУРА
 
 Проект построен по слоистой архитектуре:
 
+```
 internal/
 ├── domain/task             бизнес-модель и правила
 ├── usecase/task           бизнес-логика
 ├── transport/http         HTTP handlers (API слой)
 └── repository/postgres    работа с БД
+```
 
+---
 
-ОСНОВНЫЕ ВОЗМОЖНОСТИ
+# 📌 ОСНОВНЫЕ ВОЗМОЖНОСТИ
 
-CRUD задачи:
-- создание задачи
-- обновление
-- получение по ID
-- удаление
-- список задач
+## CRUD задачи
 
+- создание задачи  
+- обновление задачи  
+- получение по ID  
+- удаление  
+- список задач  
 
-ПОДДЕРЖКА ПЕРИОДИЧНОСТИ ЗАДАЧ
+---
 
-Сервис поддерживает следующие типы повторяемости (recurrence):
+# 🔁 ПОДДЕРЖКА ПЕРИОДИЧНОСТИ (RECURRENCE)
 
+Сервис поддерживает следующие типы повторяемости:
 
-1. DAILY (каждые N дней)
+---
 
+## 1. DAILY (каждые N дней)
+
+```json
 {
   "recurrence_type": "daily",
   "recurrence_config": {
@@ -38,20 +46,26 @@ CRUD задачи:
     "start_date": "2026-01-01T00:00:00Z"
   }
 }
+```
 
+---
 
-2. MONTHLY (по дням месяца)
+## 2. MONTHLY (по дням месяца)
 
+```json
 {
   "recurrence_type": "monthly",
   "recurrence_config": {
     "days_of_month": [1, 10, 20]
   }
 }
+```
 
+---
 
-3. SPECIFIC DATES (конкретные даты)
+## 3. SPECIFIC DATES (конкретные даты)
 
+```json
 {
   "recurrence_type": "dates",
   "recurrence_config": {
@@ -61,24 +75,32 @@ CRUD задачи:
     ]
   }
 }
+```
 
+---
 
-4. EVEN / ODD DAYS (чётные / нечётные дни месяца)
+## 4. EVEN / ODD DAYS (чётные / нечётные дни месяца)
 
+```json
 {
   "recurrence_type": "even_odd",
   "recurrence_config": {
     "even": true
   }
 }
+```
 
+---
 
-API
+# 📡 API
 
-CREATE TASK
+## CREATE TASK
 
+```http
 POST /tasks
+```
 
+```json
 {
   "title": "Call patients",
   "description": "Daily calls",
@@ -89,72 +111,77 @@ POST /tasks
     "start_date": "2026-01-01T00:00:00Z"
   }
 }
+```
 
+---
 
-GET TASK
+## GET TASK
 
+```http
 GET /tasks/{id}
+```
 
+---
 
-UPDATE TASK
+## UPDATE TASK
 
+```http
 PUT /tasks/{id}
+```
 
+---
 
-DELETE TASK
+## DELETE TASK
 
+```http
 DELETE /tasks/{id}
+```
 
+---
 
-LIST TASKS
+## LIST TASKS
 
+```http
 GET /tasks
+```
 
+---
 
-BUSINESS RULES
+# 📊 BUSINESS RULES
 
-STATUS:
-- new
-- in_progress
-- done
+## STATUS
 
+- new  
+- in_progress  
+- done  
 
-VALIDATION RULES:
+---
 
-Daily:
-- every_n_days > 0
-- start_date required
+## VALIDATION RULES
 
-Monthly:
-- days_of_month: 1–30
-- cannot be empty
+### DAILY
 
-Dates:
-- must contain at least one date
+- every_n_days > 0  
+- start_date required  
 
-Even/Odd:
-- boolean flag defines parity
+### MONTHLY
 
+- days_of_month: 1–30  
+- cannot be empty  
 
-DATABASE SCHEMA (POSTGRES)
+### DATES
 
-CREATE TABLE tasks (
-    id SERIAL PRIMARY KEY,
-    title TEXT NOT NULL,
-    description TEXT,
-    status TEXT NOT NULL,
+- must contain at least one date  
 
-    recurrence_type TEXT,
-    recurrence_config JSONB,
+### EVEN / ODD
 
-    created_at TIMESTAMP NOT NULL,
-    updated_at TIMESTAMP NOT NULL
-);
+- boolean flag defines parity  
 
+---
 
-TECH STACK
+# 🧰 TECH STACK
 
-- Go 1.22+
-- gorilla/mux
-- pgx (PostgreSQL driver)
-- JSON-based recurrence system
+- Go 1.22+  
+- gorilla/mux  
+- pgx (PostgreSQL driver)  
+- JSON-based recurrence system  
